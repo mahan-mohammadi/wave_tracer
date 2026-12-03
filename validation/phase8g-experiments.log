@@ -1,0 +1,8 @@
+single_slit          full-scene absolute intensity, peak-normalized RMS 8.09416e-05, max 0.000215322 (1 lines)
+triple_slit          full-scene absolute intensity, peak-normalized RMS 0.00261557, max 0.00913815 (1 lines)
+diffraction_grating  full-scene absolute intensity, peak-normalized RMS 0.00320143, max 0.0168972 (6 lines)
+circular_aperture    full-scene absolute intensity, peak-normalized RMS 0.000880794, max 0.00315768 (1 lines)
+michelson            74665 final patches, ledger 5.65e-16, superposition 1.37e-16, signed cross term [-0.256518,0.328517], unfolded Gaussian RMS 0.00359119
+mach_zehnder         68500 final patches, ledger 4.4e-15, superposition 1.53e-16, signed cross term [-0.256408,0.328579], unfolded Gaussian RMS 0.0035808
+thin film: normal-incidence Airy max error 2.84e-16; zero-thickness oblique Fresnel max error 1.67e-16
+experiments  278 checks, 0 failed

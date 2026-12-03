@@ -1,0 +1,2 @@
+render: silhouette radius 71.79 px, exact area 16189 px; analytic 16196 (0.04%), mesh+BVH 16160 (0.18%), pixels that differ 36
+render       10 checks, 0 failed

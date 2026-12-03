@@ -1,0 +1,15 @@
+single slit: a = 40 um, lambda = 500 nm, z = 20 mm, compared on |x| < 0.4 mm
+window 2.048 mm      max |dI| (incident I = 1)
+  dx (um)   plain       band-limited
+    2.000   2.027e-02   3.935e-04
+    1.000   2.710e-02   3.504e-04
+    0.500   2.774e-02   3.462e-04
+    0.250   3.005e-02   3.447e-04
+reference peak intensity in region: 0.1598 (a^2/(lam z) = 0.1600)
+plain, window 16.384 mm:
+  dx (um)   max |dI|
+    4.000   5.599e-04
+    2.000   1.342e-04
+    1.000   3.339e-05
+    0.500   1.015e-05
+slit         5 checks, 0 failed

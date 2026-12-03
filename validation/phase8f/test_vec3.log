@@ -1,0 +1,2 @@
+vec3: cross 1.1e-15, basis 6.7e-16, reflect 1.0e-15, Snell 9.1e-15 (transmitted 9287, TIR 10713)
+vec3         20022 checks, 0 failed

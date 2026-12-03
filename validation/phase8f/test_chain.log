@@ -1,0 +1,10 @@
+chain: ball-clipped sampler keeps 3125 of 35344 patches, same set as filtering the full sampling: yes
+chain: max_depth 5 vs 1 on a single interface: field difference 0.0e+00, ledger escaped/in = 1.000000000000095 (max_spread 0.0e+00)
+chain: glass slab n = 1.5, normal incidence, Gaussian beam w0 = 60 um, field 3 mm above vs r_total(d) x image beam
+   d = 20.0000 um: |r_total|^2 = 0.0000, error 2.56e-06, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   d = 20.0278 um: |r_total|^2 = 0.0416, error 1.79e-05, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   d = 20.0556 um: |r_total|^2 = 0.1152, error 2.97e-05, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   d = 20.0833 um: |r_total|^2 = 0.1479, error 3.02e-05, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   d = 20.1111 um: |r_total|^2 = 0.1152, error 2.55e-05, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   d = 20.1389 um: |r_total|^2 = 0.0416, error 1.79e-05, ledger: escaped 1.000000 cut 0.0e+00 pruned 2.5e-13
+   worst field error (relative to |r_12| times the beam) 3.02e-05, worst ledger imbalance 4.2e-12, worst interface flux mismatch 5.0e-17

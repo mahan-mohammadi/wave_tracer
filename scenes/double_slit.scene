@@ -1,0 +1,56 @@
+# Double-slit experiment on an optical table, one scene file: wave transport + path-traced room.
+# Slits: a = 20 um wide, d = 100 um apart, b = 100 um tall. Screen 0.30 m behind the wall.
+material blk absorber
+material table_m absorber
+material steel ideal_mirror
+material pl constant 1.5
+
+# --- slit wall (absorbing; the two openings exist only for the wave transport and are 'virtual' for the path tracer)
+mesh wallL material blk box -0.06 -0.02 -0.0005 -6e-05 0.04 0
+mesh wallM material blk box -4e-05 -0.02 -0.0005 4e-05 0.04 0
+mesh wallR material blk box 6e-05 -0.02 -0.0005 0.06 0.04 0
+mesh wA1 material blk box -6e-05 5e-05 -0.0005 -4e-05 0.04 0
+mesh wB1 material blk box -6e-05 -0.02 -0.0005 -4e-05 -5e-05 0
+mesh wA2 material blk box 4e-05 5e-05 -0.0005 6e-05 0.04 0
+mesh wB2 material blk box 4e-05 -0.02 -0.0005 6e-05 -5e-05 0
+mesh slit1 material vacuum obj slit1.obj
+mesh slit2 material vacuum obj slit2.obj
+
+# --- table, mirror strip, screen card and its stand, steel ball, lamp, back wall
+plane floor  material table_m point 0 -0.02 0 normal 0 1 0
+mesh  mirror material steel box -0.07 -0.0205 0.2 0.07 -0.02 0.4
+mesh  card   material blk box -0.035 -0.015 0.3 0.035 0.022 0.303
+mesh  stand  material blk box -0.004 -0.02 0.3 0.004 -0.015 0.303
+sphere ball  material steel center -0.055 -0.005 0.235 radius 0.015
+sphere lamp  material blk center 0.10 0.22 0.15 radius 0.03
+plane back   material blk point 0 0 0.55 normal 0 0 -1
+
+# --- the coherent source: a plane wave (white = 12 equal lines, mutually incoherent), +z
+light plane_wave beam direction 0 0 1 position 0 0 -0.03 lines 12 440e-9 1 460e-9 1 480e-9 1 500e-9 1 520e-9 1 540e-9 1 560e-9 1 580e-9 1 600e-9 1 620e-9 1 640e-9 1 660e-9 1 amplitude 1
+
+camera pinhole position 0.05 0.035 0.18 look_at 0 -0.010 0.3 up 0 1 0 vfov_deg 26 size 960 600
+
+# ---------------- render description ----------------
+pbr wallL diffuse 0.02 0.02 0.025
+pbr wallM diffuse 0.02 0.02 0.025
+pbr wallR diffuse 0.02 0.02 0.025
+pbr wA1 diffuse 0.02 0.02 0.025
+pbr wB1 diffuse 0.02 0.02 0.025
+pbr wA2 diffuse 0.02 0.02 0.025
+pbr wB2 diffuse 0.02 0.02 0.025
+pbr slit1 virtual
+pbr slit2 virtual
+pbr floor checker 0.55 0.50 0.42 0.12 0.11 0.10 0.03
+pbr mirror mirror
+pbr card wave_screen 0.82 0.82 0.80
+pbr stand plastic 0.05 0.05 0.05 rough 0.4
+pbr ball metal 0.95 0.64 0.54 rough 0.12
+pbr lamp emissive 25 23 20
+pbr back diffuse 0.18 0.2 0.26
+sky 0.012 0.014 0.02
+spp 256
+depth 6
+exposure 1.0
+
+# wave cache: card plane z = 0.30, +-20 mm x +-5 mm, 0.1 mm grid, E0 = irradiance of a unit-amplitude field
+wave light beam screen card center 0 0 0.3 normal 0 0 1 u 1 0 0 half 0.02 0.005 step 0.0001 irradiance 1.3e4 pitch 2e-6 surfaces slit1 slit2

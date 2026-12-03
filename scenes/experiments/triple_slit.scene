@@ -1,0 +1,36 @@
+material blk absorber
+material table_m absorber
+material steel ideal_mirror
+material pl constant 1.5
+mesh plate material blk obj triple_slit_plate.obj
+mesh triple_slit_opening1 material vacuum obj triple_slit_opening1.obj
+mesh triple_slit_opening2 material vacuum obj triple_slit_opening2.obj
+mesh triple_slit_opening3 material vacuum obj triple_slit_opening3.obj
+# --- table, mirror strip, screen card and its stand, steel ball, lamp, back wall
+plane floor  material table_m point 0 -0.02 0 normal 0 1 0
+mesh  mirror material steel box -0.07 -0.0205 0.2 0.07 -0.02 0.4
+mesh  card   material blk box -0.035 -0.015 0.3 0.035 0.022 0.303
+mesh  stand  material blk box -0.004 -0.02 0.3 0.004 -0.015 0.303
+sphere ball  material steel center -0.055 -0.005 0.235 radius 0.015
+sphere lamp  material blk center 0.10 0.22 0.15 radius 0.03
+plane back   material blk point 0 0 0.55 normal 0 0 -1
+
+light plane_wave beam direction 0 0 1 position 0 0 -0.03 wavelength 532e-9 amplitude 1
+camera pinhole position 0.05 0.035 0.18 look_at 0 -0.010 0.3 up 0 1 0 vfov_deg 26 size 960 600
+pbr plate diffuse 0.02 0.02 0.025
+pbr triple_slit_opening1 virtual
+pbr triple_slit_opening2 virtual
+pbr triple_slit_opening3 virtual
+pbr floor checker 0.55 0.50 0.42 0.12 0.11 0.10 0.03
+pbr mirror mirror
+pbr card wave_screen 0.82 0.82 0.80
+pbr stand plastic 0.05 0.05 0.05 rough 0.4
+pbr ball metal 0.95 0.64 0.54 rough 0.12
+pbr lamp emissive 25 23 20
+pbr back diffuse 0.18 0.2 0.26
+sky 0.012 0.014 0.02
+spp 256
+depth 6
+exposure 1.0
+
+wave light beam screen card center 0 0 0.3 normal 0 0 1 u 1 0 0 half 0.02 0.005 step 0.0002 irradiance 10000.0 pitch 2e-6 surfaces triple_slit_opening1 triple_slit_opening2 triple_slit_opening3

@@ -1,0 +1,4 @@
+sphere: 19832 random hits, on-surface 1.7e-15 (rel), on-ray 6.7e-15, normal 1.9e-15
+triangle: 9479 inside / 8096 outside rays, barycentric error 4.2e-14, position error 2.4e-13
+aabb: 1851 primitive hits all inside their boxes' slab intervals
+geom         90336 checks, 0 failed

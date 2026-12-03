@@ -1,0 +1,11 @@
+series (200 partial waves) vs Airy closed form: max difference 9.53e-16
+energy: max |R + T - 1| over 6400 films = 8.88e-16
+truncation (|r12 r23| = 0.2): 1 partial wave off by 1.95e-02, 5 by 1.59e-06
+soap film (n = 1.33, d = 400 nm): extrema vs closed form
+  type   lambda (nm)  expected (nm)
+  max     425.600     425.600
+  min     532.000     532.000
+  max     709.333     709.333
+  peak reflectance 0.07711 (closed form 0.07711, two-beam estimate 4 r^2 = 0.08024)
+quarter-wave coating: R = 1.26008% (formula 1.26008%), uncoated glass 4.258%
+film         20 checks, 0 failed

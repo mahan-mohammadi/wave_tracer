@@ -264,3 +264,44 @@ int wr_mesh_make_uv_sphere(wr_vec3 c, double r, int nseg, int nstack, wr_mesh *o
 #undef RING
     return 1;
 }
+
+int wr_mesh_make_gap(double R, double a, double g0, int n, wr_mesh *out, char *err, size_t errlen)
+{
+    *out = wr_mesh_empty();
+    const char *msg = NULL;
+    if (n < 2 || (n & 1)) msg = "gap: n must be even and >= 2";
+    else if (!(R > 0.0) || !(a > 0.0) || !(R > a * 1.4143)) msg = "gap: need R > a sqrt(2) and a > 0";
+    else if (!(g0 >= 0.0) || !isfinite(g0)) msg = "gap: g0 must be finite and >= 0";
+    if (msg) { if (err && errlen) snprintf(err, errlen, "%s", msg); return 0; }
+    size_t nv = (size_t)(n + 1) * (size_t)(n + 1) + 4, nt = 2 * (size_t)n * n + 4 * ((size_t)n + 1) + 2;
+    wr_vec3 *v = malloc(nv * sizeof *v);
+    uint32_t *ix = malloc(3 * nt * sizeof *ix);
+    if (!v || !ix) { free(v); free(ix); if (err && errlen) snprintf(err, errlen, "out of memory"); return 0; }
+    #define VI(i, j) ((size_t)(j) * (n + 1) + (i))
+    for (int j = 0; j <= n; j++)
+        for (int i = 0; i <= n; i++) {
+            double x = -a + 2.0 * a * i / n, y = -a + 2.0 * a * j / n;
+            v[VI(i, j)] = wr_v3(x, y, g0 + R - sqrt(R * R - x * x - y * y));
+        }
+    size_t bb = (size_t)(n + 1) * (n + 1);                  /* four bottom corners on the plane z = 0, counter-clockwise from above */
+    v[bb + 0] = wr_v3(-a, -a, 0.0); v[bb + 1] = wr_v3(a, -a, 0.0); v[bb + 2] = wr_v3(a, a, 0.0); v[bb + 3] = wr_v3(-a, a, 0.0);
+    size_t t = 0;
+    #define TRI(A, B, C) do { ix[3 * t] = (uint32_t)(A); ix[3 * t + 1] = (uint32_t)(B); ix[3 * t + 2] = (uint32_t)(C); t++; } while (0)
+    for (int j = 0; j < n; j++)                             /* bowl: outward is up, counter-clockwise from above */
+        for (int i = 0; i < n; i++) { TRI(VI(i, j), VI(i + 1, j), VI(i + 1, j + 1)); TRI(VI(i, j), VI(i + 1, j + 1), VI(i, j + 1)); }
+    TRI(bb + 0, bb + 2, bb + 1); TRI(bb + 0, bb + 3, bb + 2);   /* flat bottom: outward is down */
+    for (int s = 0; s < 4; s++) {                           /* walls, sides counter-clockwise from above */
+        size_t bs = bb + s, be = bb + (s + 1) % 4, top[1025];
+        for (int q = 0; q <= n; q++) {
+            int i = s == 0 ? q : s == 1 ? n : s == 2 ? n - q : 0;
+            int j = s == 0 ? 0 : s == 1 ? q : s == 2 ? n : n - q;
+            top[q] = VI(i, j);
+        }
+        TRI(bs, be, top[n]);
+        for (int q = n; q >= 1; q--) TRI(bs, top[q], top[q - 1]);
+    }
+    #undef TRI
+    #undef VI
+    out->v = v; out->nv = nv; out->idx = ix; out->nt = t;
+    return 1;
+}

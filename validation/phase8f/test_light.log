@@ -1,0 +1,6 @@
+light: plane wave amplitude 2.2e-16, phase ratio 1.0e-09, transverse invariance 1.4e-09 (representation floor k*eps*|x| = 1.1e-09)
+light: plane wave control, source at origin, probes within 1 mm: phase ratio 7.1e-12
+light: point source r^2|E|^2 = A^2 to 5.6e-11, phase 9.5e-10, Helmholtz residual 6.7e-06
+light: Gaussian beam waist/Rayleigh/Gouy/width law exact to 1e-12, power conserved to 2.2e-11
+light: Gaussian Helmholtz residual:  w0=2 lambda: 2.9e-04  w0=3 lambda: 5.2e-05  w0=20 lambda: 6.8e-06
+light        43 checks, 0 failed

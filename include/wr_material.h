@@ -24,7 +24,9 @@
  *   DIELECTRIC   : smooth interface to a medium of index n_c (metals are dielectrics with large kappa)
  *   IDEAL_MIRROR : perfect reflector (scalar amplitude reflection coefficient -1), no interior
  *   ABSORBER     : perfectly black, no interior
- * For mirror/absorber wr_material_index returns 1 + 0i, which has no physical meaning.
+ *   SPLITTER     : thin lossless symmetric beam splitter sheet, intensity reflectance R = `reflectance` in (0,1);
+ *                  amplitude r = i sqrt(R) from either side, t = sqrt(1 - R) (unitary: r t* + t r* = 0), no interior
+ * For mirror/absorber/splitter wr_material_index returns 1 + 0i, which has no physical meaning.
  */
 #ifndef WR_MATERIAL_H
 #define WR_MATERIAL_H
@@ -33,7 +35,7 @@
 
 #define WR_NAME_LEN 48
 
-typedef enum { WR_SURF_DIELECTRIC, WR_SURF_IDEAL_MIRROR, WR_SURF_ABSORBER } wr_surface_kind;
+typedef enum { WR_SURF_DIELECTRIC, WR_SURF_IDEAL_MIRROR, WR_SURF_ABSORBER, WR_SURF_SPLITTER } wr_surface_kind;
 typedef enum { WR_IOR_CONSTANT, WR_IOR_CAUCHY, WR_IOR_SELLMEIER } wr_ior_model;
 
 typedef struct {
@@ -45,6 +47,7 @@ typedef struct {
     double          sell_b[3];     /* B1..B3 */
     double          sell_c[3];     /* C1..C3 (um^2) */
     double          kappa;         /* extinction coefficient, >= 0 */
+    double          reflectance;   /* splitter: intensity reflectance R in (0,1) */
     double          lambda_min, lambda_max;   /* validity range, metres */
 } wr_material;
 
@@ -53,6 +56,7 @@ wr_material wr_material_cauchy(const char *name, double a, double b_um2, double 
 wr_material wr_material_sellmeier(const char *name, const double b[3], const double c_um2[3]);
 wr_material wr_material_mirror(const char *name);
 wr_material wr_material_absorber(const char *name);
+wr_material wr_material_splitter(const char *name, double reflectance);
 
 /* Complex index at vacuum wavelength lambda0 (m). *in_range (optional) is 1 if lambda0 lies inside the
  * validity range and the model is numerically meaningful (n^2 > 0), else 0 (n may then be NaN). */

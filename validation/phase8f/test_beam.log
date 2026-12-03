@@ -1,0 +1,6 @@
+beam: Eqs. 19-20 on 2000 random beams: r0 shift 0.0e+00, rho = z/k 0.0e+00, Var_x vs Eq. 20 0.0e+00, Var_k unchanged 0.0e+00, semigroup 3.3e-16; smallest sqrt(Var_x Var_k) 0.504141228375 (>= 1/2)
+beam: radius 2 sqrt(Var_x) vs w0 sqrt(1 + (z / z_R)^2), z_R = k w0^2 / 2, 2000 random beams: worst relative difference 5.4e-16
+beam: intensity of the beam (Eq. 12) vs wr_light_gaussian, w0 = 60 um, z up to 50 mm, radii up to 160 um: worst difference / peak 2.8e-16
+beam: integral of the intensity over the plane (astigmatic, propagated 50 mm) = 3.700000000 vs P = 3.700000000 (rel. 1.0e-13)
+beam: n-sigma cone vs n-sigma ellipse over 60000 random (beam, z): ratio in [1.000000, 1.414214] (bounds 1 and sqrt 2 = 1.414214), outside 0; at the origin 0.0e+00; opening angle after propagation 0.0e+00; a tan(alpha) vs 9/2k at rho = 0 1.8e-15
+beam         3024 checks, 0 failed

@@ -1,0 +1,11 @@
+image: orthographic 8x4, pixel 50 um: pixel-centre mapping error 0.0e+00 (linear field, exact), area error 1.7e-16
+image: pinhole, sum of pixel areas 2.940000000e-06 m^2 vs rectangle 4 D^2 tan_h tan_v = 2.940000000e-06 (rel. 4.9e-15); pixel area varies 5.1e-15 relative
+image: thin lens with aperture rejected: "image: a thin-lens camera with aperture > 0 is not supported (no lens imaging model; geometric blur would not be wave optics)"
+image: fringes P = 1.00 mm seen by 0.25 mm pixels: nsub 1 vs point sample 0.0e+00, nsub 64 vs 1 + sinc(w/P) cos 1.6e-05 (they differ by 0.070); contrast from the image 0.9003 vs sinc(w/P) = 0.9003
+image: Gaussian beam w0 = 100 um, z = 100 mm (w = 188.0 um), 64x64 pixels (nsub 16) over +-3.4 w: integral 1.570796e-08 vs pi w0^2 A^2 / 2 = 1.570796e-08 (rel. 2.0e-11), brightest pixel 0.278819 vs exact box average 0.278815
+image: double slit (a = 20 um, d = 100 um, z = 500 mm) on 12 pixels of 250 um, error / peak vs pixel-averaged Fresnel quadrature: nsub 1 5.2e-02, nsub 4 2.7e-03, nsub 8 3.5e-04
+   (point sampling misses the pixel average; the midpoint rule converges as nsub grows, the remainder at nsub 8 is the transport's own error)
+image: same image on 1 thread vs all threads: bitwise identical: yes
+image: reflected 60 um Gaussian beam 20 um above a mirror, 12x12 pixels of 12 um, local transport (nsub 2, 0.35 um pitch): error / peak vs exact image beam 3.2e-03, integral 5.4741e-09
+image: PPM written to build/image_fringes.ppm (P6 64x64, grey, sRGB-encoded for display; the stored image stays linear)
+image        56 checks, 0 failed

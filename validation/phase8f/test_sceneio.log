@@ -1,0 +1,3 @@
+sceneio: 54 error cases reported with the right message and line (0 wrong)
+sceneio: demo.scene render 160x120, visible pixels per object: prism=169 lens=206 slab=59 floor=11726 back=7040 (background 0)
+sceneio      126 checks, 0 failed

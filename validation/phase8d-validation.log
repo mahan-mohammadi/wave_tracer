@@ -1,0 +1,9 @@
+spectral sky MC 0.300494 0.584097 0.834143 vs quadrature 0.301902 0.581490 0.838893
+spectral line cache/direct maximum absolute difference 7.03525531e-08
+spectral     776 checks, 0 failed
+mesh lamp MIS: 1.4390835 vs quadrature 1.4367419, rel error 0.00163
+original scene center cache/direct: 6.5043612 7.6383066 / 6.5043611 7.6383064
+source positions shared across spectral lines: 1
+unified      23 checks, 0 failed
+wave cache loaded from renders/spectral.cache (peak luminance 7.13 W/m^2)
+rendered 480x300 at 128 spp in 6.3 s
