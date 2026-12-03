@@ -139,4 +139,4 @@ Next: complete outstanding full-suite validation, improve generalized beam scatt
 
 ## License
 
-No license has been selected in this release. The repository owner should review third-party material and choose a license before public distribution or granting reuse permissions.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
