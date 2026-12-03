@@ -1,0 +1,5 @@
+fres: max |R+T-1| over 40000 random cases (real and complex n_t) = 8.88e-16 (6567 TIR cases)
+fres: Brewster 56.310 deg, |r_p| = 0.0e+00, R_s = 0.1479
+fres: TIR phases vs closed form, max complex error 2.34e-15
+fres: Snell sin(theta_t) error 4.5e-15, Stokes relations error 2.0e-14
+fres         49994 checks, 0 failed

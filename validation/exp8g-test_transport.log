@@ -1,0 +1,31 @@
+transport: Gaussian beam (w0 = 60 um) reflected, ideal mirror, theta 30 deg: 577817 patches, phase step 0.99, worst error vs image beam 7.74e-04
+transport: Gaussian beam (w0 = 60 um) reflected, glass (s), theta 30 deg: 577817 patches, phase step 0.99, worst error vs image beam 7.74e-04
+transport: refracted Gaussian beam, 30 deg: |t| 0.7596, error vs closed form on the Snell axis 9.13e-05, off-axis (120 um) amplitude ratio 0.035
+transport: Gaussian beam (w0 = 60 um) reflected, glass (s), theta 0 deg: 577817 patches, phase step 0.99, worst error vs image beam 1.42e-04
+transport: refracted Gaussian beam, normal incidence, in glass: worst error vs exact transmitted beam 1.93e-04
+transport: spherical mirror R = 100 mm, aperture 1.000 mm (Fresnel number 40), 31780 patches, phase step 0.200
+   focal-plane profile vs Airy (2 J1(v)/v)^2: max |difference| 0.0001 of the peak; first zero at 15.25 um (Airy 15.25 um); peak intensity |U|^2 = 15789.0 (geometric-optics value N_F^2 pi^2 = 15791)
+transport: double slit (a = 20 um, d = 100 um, z = 500 mm), two openings, 1.0 um cells: peak |U| 0.0633, phase step 0.03
+   amplitude error vs separable Fresnel quadrature 1.39e-06 (0.002% of peak; the kernel rule step^2/24 = 3.3e-05 of the incident amplitude), visibility 1.00000, coherent vs incoherent sum differ by 0.50 of the peak intensity
+transport: double slit (a = 20 um, d = 100 um, z = 500 mm), two openings, 0.5 um cells: peak |U| 0.0633, phase step 0.01
+   amplitude error vs separable Fresnel quadrature 1.33e-06 (0.002% of peak; the kernel rule step^2/24 = 8.1e-06 of the incident amplitude), visibility 1.00000, coherent vs incoherent sum differ by 0.50 of the peak intensity
+   halving the cells changes the error by 6.74e-08: the floor is the paraxial reference, not the quadrature
+transport: Young, source = N incoherent point lights 50 um apart (d = 100 um, lambda z0 = 0.25 mm^2/mm)
+   N  width mm  V(transport)  V(quadrature)  V(sinc)
+    2  0.05      0.99803       0.99803       0.99934
+   12  0.55      0.90876       0.90877       0.92227
+   26  1.25      0.61232       0.61233       0.63662
+   42  2.05      0.18446       0.18448       0.20800
+   52  2.55      -0.03629       -0.03626       0.01959
+   72  3.55      -0.21504       -0.21500       0.21712
+   worst |V(transport) - V(quadrature)| = 3.78e-05
+transport: shadow on mirror (oblique plane wave): lit 73.9% of 5046 patches, edge expected at x = 23.1 um; patches lit beyond the edge 0
+transport: shadow on mirror (point light): lit 75.8% of 5046 patches, edge expected at x = 25.0 um; patches lit beyond the edge 0
+transport: shadow on mirror (normal plane wave): lit 50.1% of 5046 patches, edge expected at x = 0.0 um; patches lit beyond the edge 0
+transport: energy, plane wave 35 deg onto glass, s: P_in 2.5734e-08, reflected 0.0661, transmitted 0.9339, (R+T-1) = 2.9e-14, transmitted sources 8036
+transport: energy, plane wave 35 deg onto glass, p: P_in 2.5734e-08, reflected 0.0200, transmitted 0.9800, (R+T-1) = 2.9e-14, transmitted sources 8036
+transport: energy, point light onto glass, s: P_in 7.8629e-02, reflected 0.0594, transmitted 0.9406, (R+T-1) = 7.1e-16, transmitted sources 8036
+transport: energy, point light onto glass, p: P_in 7.8629e-02, reflected 0.0244, transmitted 0.9756, (R+T-1) = 7.1e-16, transmitted sources 8036
+transport: energy, plane wave 45 deg inside glass onto air (TIR), s: P_in 3.3322e-08, reflected 1.0000, transmitted 0.0000, (R+T-1) = 7.8e-14, transmitted sources 0
+transport: energy, plane wave 45 deg inside glass onto air (TIR), p: P_in 3.3322e-08, reflected 1.0000, transmitted 0.0000, (R+T-1) = 7.7e-14, transmitted sources 0
+transport    242 checks, 0 failed

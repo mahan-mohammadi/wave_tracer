@@ -1,0 +1,30 @@
+kirchhoff: disk a = 100 um, z = 0.5 mm, exact |U| = 1.150061
+   h = 8.0 um  patches    520  error 4.70e+01  max phase step 18.56
+   h = 4.0 um  patches   2056  error 3.10e+01  max phase step 9.46
+   h = 2.0 um  patches   8036  error 2.60e+00  max phase step 4.83
+   h = 1.0 um  patches  31780  error 2.95e-01  max phase step 2.44
+   h = 0.5 um  patches 126389  error 6.46e-02  max phase step 1.23
+kirchhoff: disk a = 100 um, z = 5.0 mm, exact |U| = 0.001260
+   h = 8.0 um  patches    520  error 1.74e-01  max phase step 1.89
+   h = 4.0 um  patches   2056  error 4.00e-02  max phase step 0.96
+   h = 2.0 um  patches   8036  error 1.02e-02  max phase step 0.49
+   h = 1.0 um  patches  31780  error 2.58e-03  max phase step 0.25
+   h = 0.5 um  patches 126389  error 6.51e-04  max phase step 0.12
+kirchhoff: disk a = 100 um, z = 50.0 mm, exact |U| = 1.175569
+   h = 8.0 um  patches    520  error 2.19e-03  max phase step 0.19
+   h = 4.0 um  patches   2056  error 5.47e-04  max phase step 0.10
+   h = 2.0 um  patches   8036  error 1.42e-04  max phase step 0.05
+   h = 1.0 um  patches  31780  error 3.63e-05  max phase step 0.02
+   h = 0.5 um  patches 126389  error 9.16e-06  max phase step 0.01
+kirchhoff: square aperture 24 um, z = 5 mm, 3600 points, peak |U| = 0.2297, phase step 0.13
+   Kirchhoff vs Fresnel 7.93e-05 (0.035% of peak), ASM vs Fresnel 5.32e-04 (0.232%), Kirchhoff vs ASM 5.08e-04 (0.221%)
+kirchhoff: linearity (A+B vs A U B) 1.5e-16 relative, 1 vs 4 threads bit-identical: yes
+kirchhoff: PO mirror, theta 30.0 deg, 2780082 patches, phase step 0.20
+   ideal mirror: |U|D = 0.9350 (image 1), phase error -0.0555 rad, relative error 8.43e-02
+   tapered mirror (w = 80 um): |U|/|image| = 0.98599, closed-form 0.98600, relative error 8.10e-06
+   dielectric s: |U_d|/|U_m| = 0.24040, |r_s| = 0.24041, phase difference vs image -0.0555 rad
+kirchhoff: PO mirror, theta 56.3 deg, 2780082 patches, phase step 0.11
+   ideal mirror: |U|D = 0.9336 (image 1), phase error -0.1843 rad, relative error 1.90e-01
+   tapered mirror (w = 80 um): |U|/|image| = 0.88807, closed-form 0.88808, relative error 1.16e-05
+   Brewster p: |r_p| at the specular angle = 0.0e+00, |U_d|/|U_m| = 0.0000
+kirchhoff    62 checks, 0 failed

@@ -1,0 +1,3 @@
+camera: 5000 random poses, frame orthonormality 1.8e-15, ray->point->pixel round trip 6.3e-13 px
+camera: thin lens, focus-plane spread 1.8e-15 m, max blur radius at 2F = 0.05000 m (aperture 0.050)
+camera       58044 checks, 0 failed

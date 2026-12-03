@@ -1,0 +1,8 @@
+bvh: random soup, 3000 triangles, 40000 rays (9700 hit): mismatches vs brute force = 0
+bvh: nodes 5979, leaves 2990, max depth 14, max leaf 2, SAH cost 38.21 triangle tests/ray (brute force: 3000)
+bvh: 4-thread vs serial traversal, 40000 rays: 0 differences
+bvh: 500 identical triangles -> 255 nodes, depth 7, max leaf 4
+bvh: coplanar sheet, 21681 rays: mismatches vs brute force 0; interior rays hit 20000/20000; rays through exact grid vertices hit 1681/1681 (rest leak through the non-watertight test)
+bvh: sphere mesh, 10402 rays, hit radius in [0.99760, 0.99999] x R, bad = 0
+bvh: timing (1 thread, 3968 triangles): BVH 2.27 Mray/s, brute force 0.0094 Mray/s, speedup 240x (informational)
+bvh          27 checks, 0 failed

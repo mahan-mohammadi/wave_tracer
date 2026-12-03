@@ -1,0 +1,8 @@
+double slit: a = 20 um, d = 100 um, lambda = 500 nm, z = 200 mm, window 32.8 mm
+linearity  max|U_both - (U1+U2)| / max|U| = 4.69e-16
+interference phase: period 1.00003 mm vs lambda z / d = 1.00000 mm (rel. diff 3.21e-05)
+max-to-max spacing: simulated 0.98603 mm, reference 0.98533 mm (envelope pulls both below 1.000 mm)
+max |I_sim - I_ref| = 1.200e-05  (reference peak 0.0160 = 0.08% error; Fraunhofer 4a^2/(lam z) = 0.0160)
+visibility: simulated 1.0000, reference 1.0000, incoherent sum 0.0156
+band-limited error: window 8.2 mm 2.56e-04 (1.60% of peak), window 32.8 mm 1.20e-05 (0.08%)
+double_slit  12 checks, 0 failed

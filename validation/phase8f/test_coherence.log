@@ -1,0 +1,25 @@
+coherence: plan for Lc = 3.0 um, lambda = 500 nm, opd up to 12 um: 17 sub-lines, dk = 2.083e+05 1/m, revival at 30.2 um, lambda 441..576 nm
+   sum of weights - 1 = 2.2e-16, mean k / k0 - 1 = 2.2e-16, rms k spread / (1/Lc) - 1 = -1.1e-06
+   sampled mutual coherence vs gamma(D) exp(i k0 D), D in [0, 12 um]: worst difference 1.28e-07
+   at D = revival distance 30.2 um: |sampled| = 1.000, exact gamma = 1.1e-22 (beyond this the plan is invalid)
+coherence: coherent limit (Lc = inf): I = |field|^2 exactly: yes (nsub 1)
+coherence: mirror, Lc = 6 um (9 sub-lines): I vs sum of image beams 4.1e-04; 1 thread vs 4 threads bitwise identical: yes; ledger escaped/in 1.000000000000, imbalance 0.0e+00, flux mismatch 0.0e+00; max_spread 0.0e+00
+   one path only: finite-Lc intensity differs from the coherent one by 1.5e-05 (beam size varies with lambda over the band)
+coherence: tilted Michelson (alpha = 10 mrad, fringe period 25.0 um), Lc = 1.5 um, 15 sub-lines, w0 = 80 um
+   transport vs exact unfolded beams with the same sub-lines: 2.50e-03 of the peak; sub-line quadrature vs a 401-point spectrum quadrature: 2.82e-08
+   worst phase step 3.48, max_spread 0.030, ledger escaped/in 1.000000000
+   fringe contrast V(x) (lock-in over one period), same estimator on the transport, on the 401-point reference, and the law exp(-D^2/2Lc^2)
+   x (um)    V transport   V reference   gamma(2 alpha (x - x0))
+    -108.0      0.4549        0.4574         0.4713
+     -84.0      0.6558        0.6546         0.6630
+     -60.0      0.8364        0.8391         0.8419
+     -36.0      0.9640        0.9625         0.9651
+     -12.0      0.9920        0.9926         0.9986
+     +12.0      0.9259        0.9261         0.9327
+     +36.0      0.7842        0.7854         0.7863
+     +60.0      0.6025        0.6063         0.5984
+     +84.0      0.4420        0.4253         0.4111
+    +108.0      0.0917        0.2700         0.2549
+   peak contrast 0.993 at x0 = -16 um; transport vs reference contrast: worst 0.005; reference vs coherence law: worst 0.022 (the lock-in window averages the envelope: a bias of that order)
+   over the 39 positions where the arm intensity exceeds 15% of the peak: transport contrast vs exp(-D^2/2Lc^2) worst 0.023; contrast falls from 0.993 to 0.492 (path difference up to 1.3 Lc)
+coherence    44 checks, 0 failed

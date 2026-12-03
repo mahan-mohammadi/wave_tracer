@@ -1,0 +1,44 @@
+material blk absorber
+material table_m absorber
+material steel ideal_mirror
+material pl constant 1.5
+mesh plate material blk obj diffraction_grating_plate.obj
+mesh diffraction_grating_opening1 material vacuum obj diffraction_grating_opening1.obj
+mesh diffraction_grating_opening2 material vacuum obj diffraction_grating_opening2.obj
+mesh diffraction_grating_opening3 material vacuum obj diffraction_grating_opening3.obj
+mesh diffraction_grating_opening4 material vacuum obj diffraction_grating_opening4.obj
+mesh diffraction_grating_opening5 material vacuum obj diffraction_grating_opening5.obj
+mesh diffraction_grating_opening6 material vacuum obj diffraction_grating_opening6.obj
+mesh diffraction_grating_opening7 material vacuum obj diffraction_grating_opening7.obj
+# --- table, mirror strip, screen card and its stand, steel ball, lamp, back wall
+plane floor  material table_m point 0 -0.02 0 normal 0 1 0
+mesh  mirror material steel box -0.07 -0.0205 0.2 0.07 -0.02 0.4
+mesh  card   material blk box -0.035 -0.015 0.3 0.035 0.022 0.303
+mesh  stand  material blk box -0.004 -0.02 0.3 0.004 -0.015 0.303
+sphere ball  material steel center -0.055 -0.005 0.235 radius 0.015
+sphere lamp  material blk center 0.10 0.22 0.15 radius 0.03
+plane back   material blk point 0 0 0.55 normal 0 0 -1
+
+light plane_wave beam direction 0 0 1 position 0 0 -0.03 lines 6 450e-9 1 480e-9 1 510e-9 1 540e-9 1 590e-9 1 650e-9 1 amplitude 1
+camera pinhole position 0.05 0.035 0.18 look_at 0 -0.010 0.3 up 0 1 0 vfov_deg 26 size 960 600
+pbr plate diffuse 0.02 0.02 0.025
+pbr diffraction_grating_opening1 virtual
+pbr diffraction_grating_opening2 virtual
+pbr diffraction_grating_opening3 virtual
+pbr diffraction_grating_opening4 virtual
+pbr diffraction_grating_opening5 virtual
+pbr diffraction_grating_opening6 virtual
+pbr diffraction_grating_opening7 virtual
+pbr floor checker 0.55 0.50 0.42 0.12 0.11 0.10 0.03
+pbr mirror mirror
+pbr card wave_screen 0.82 0.82 0.80
+pbr stand plastic 0.05 0.05 0.05 rough 0.4
+pbr ball metal 0.95 0.64 0.54 rough 0.12
+pbr lamp emissive 25 23 20
+pbr back diffuse 0.18 0.2 0.26
+sky 0.012 0.014 0.02
+spp 256
+depth 6
+exposure 1.0
+
+wave light beam screen card center 0 0 0.3 normal 0 0 1 u 1 0 0 half 0.02 0.004 step 0.00025 irradiance 13000.0 pitch 2e-6 surfaces diffraction_grating_opening1 diffraction_grating_opening2 diffraction_grating_opening3 diffraction_grating_opening4 diffraction_grating_opening5 diffraction_grating_opening6 diffraction_grating_opening7

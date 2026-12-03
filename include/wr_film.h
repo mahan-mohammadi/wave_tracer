@@ -35,4 +35,6 @@ wr_rt wr_layer_airy(double n1, double n2, double n3, double d, double lambda0);
 double wr_layer_reflectance(wr_rt x);                        /* |r|^2 */
 double wr_layer_transmittance(wr_rt x, double n1, double n3); /* (n3/n1) |t|^2 */
 
+/* Unpolarized lossless single coating, air incidence, real indices >= 1. */
+double wr_film_reflectance_angle(double nf,double ns,double d,double lambda,double ci);
 #endif

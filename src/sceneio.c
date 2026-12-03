@@ -92,6 +92,9 @@ static int do_material(ctx_t *c, wr_scene *s, const line_t *L)
         m = wr_material_mirror(name);
     } else if (strcmp(model, "absorber") == 0) {
         m = wr_material_absorber(name);
+    } else if (strcmp(model, "splitter") == 0) {
+        if (!take(c, L, &(int){2}, 1, d)) return 0;
+        i = 4; m = wr_material_splitter(name, d[0]);
     } else {
         return fail(c, "unknown material model '%s'", model);
     }

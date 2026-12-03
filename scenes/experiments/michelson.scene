@@ -1,0 +1,26 @@
+material blk absorber
+material table_m absorber
+material steel ideal_mirror
+material pl constant 1.5
+material bs splitter 0.5
+mesh bs1 material bs obj michelson_bs1.obj
+mesh mirrorA material steel obj michelson_mirrorA.obj
+mesh mirrorB material steel obj michelson_mirrorB.obj
+mesh card material blk obj michelson_card.obj
+plane floor material blk point 0 -0.00065 0 normal 0 1 0
+sphere lamp material blk center 0.012 0.018 -0.009 radius 0.007
+sphere ball material steel center -0.003 -0.00035 0.003 radius 0.0003
+light gaussian beam position -0.003 0 0 direction 1 0 0 waist 0.00015 wavelength 532e-9 amplitude 1
+camera pinhole position -0.0015 0.0011 -0.0223 look_at 0 0 -0.025 up 0 1 0 vfov_deg 30 size 960 600
+pbr bs1 splitter 0.5
+pbr mirrorA mirror
+pbr mirrorB mirror
+pbr card wave_screen 0.82 0.82 0.80
+pbr floor checker 0.45 0.45 0.45 0.13 0.14 0.16 0.003
+pbr lamp emissive 15 15 15
+pbr ball metal 0.75 0.7 0.6 rough 0.18
+sky 0.03 0.04 0.055
+spp 128
+depth 8
+exposure 1
+wave light beam screen card center 0 0 -0.025 normal 0 0 -1 u 1 0 0 half 0.00055 0.00045 step 0.00002 irradiance 8 pitch 0.00001 transport_depth 5 surfaces bs1

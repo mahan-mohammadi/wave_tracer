@@ -50,4 +50,12 @@ int wr_mesh_make_box(wr_vec3 lo, wr_vec3 hi, wr_mesh *out);                 /* 8
  * vertex lies on the true sphere, so the mesh is slightly smaller than the sphere. */
 int wr_mesh_make_uv_sphere(wr_vec3 center, double radius, int nseg, int nstack, wr_mesh *out);
 
+/* Air gap of Newton's rings (Phase 5e): the closed region between the plane z = 0 and a spherical bowl of radius R whose
+ * lowest point is at height g0 >= 0 above the plane (z_s(x, y) = g0 + R - sqrt(R^2 - x^2 - y^2)), over the square
+ * |x|, |y| <= a. Give it the air material in a scene whose ambient is the glass and you have a lens resting on a plate with
+ * nothing else in the way. The bowl is a regular n x n grid (n even >= 2, apex a vertex) of vertices ON the sphere; chords of this
+ * convex surface lie above it, so the gap is overestimated by about s^2 / (12 R) for cell size s. Closed, outward wound.
+ * Requires R > a sqrt(2). */
+int wr_mesh_make_gap(double R, double a, double g0, int n, wr_mesh *out, char *err, size_t errlen);
+
 #endif /* WR_MESH_H */

@@ -1,0 +1,5 @@
+near field 512 patches: normalized RMS 0.0127098177 max 0.0297005355
+near field 2048 patches: normalized RMS 0.00305292714 max 0.00726634367
+near field 8192 patches: normalized RMS 0.000755031037 max 0.00180602882
+near field 32768 patches: normalized RMS 0.000187638749 max 0.000450216087
+nearfield    5 checks, 0 failed

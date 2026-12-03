@@ -1,0 +1,6 @@
+cone: Eq. 12 semigroup (z1 then z2 vs z1 + z2) on 1000 random cones: worst difference 2.2e-15
+cone: 40000 points just inside / just outside the cross-section ellipse (random cones, depths, angles): 0 misclassified
+cone: tan_a tan_b unchanged by propagation: worst change 0.0e+00; area second difference vs 2 pi tan_a tan_b h^2: worst 1.4e-14
+cone: convexity (DERIVED), midpoint of 40000 random contained pairs: 0 outside
+cone: ballistic schedule 2 lambda, x4 each time, capped at 65536 wavelengths after 8 steps
+cone         46 checks, 0 failed

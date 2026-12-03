@@ -1,0 +1,21 @@
+material blk absorber
+material table_m absorber
+material steel ideal_mirror
+material pl constant 1.5
+plane floor material blk point 0 -0.03 0 normal 0 1 0
+sphere filmA material pl center -0.034 -0.005 0.04 radius 0.025
+sphere filmB material pl center 0.020 -0.005 0.035 radius 0.025
+sphere filmC material pl center 0.073 -0.005 0.05 radius 0.025
+sphere light1 material blk center -0.16 0.15 -0.10 radius 0.055
+sphere light2 material blk center 0.14 0.09 -0.05 radius 0.045
+camera pinhole position 0.02 0.045 -0.17 look_at 0.018 -0.006 0.04 up 0 1 0 vfov_deg 37 size 960 600
+pbr floor checker 0.2 0.22 0.25 0.05 0.06 0.08 0.025
+pbr filmA thinfilm 1.38 2.4 190e-9
+pbr filmB thinfilm 1.38 2.4 300e-9
+pbr filmC thinfilm 1.38 2.4 420e-9
+pbr light1 emissive 8 8 8
+pbr light2 emissive 5 5 5
+sky 0.6 0.6 0.6
+spp 256
+depth 7
+exposure 1.0

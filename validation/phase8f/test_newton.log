@@ -1,0 +1,27 @@
+
+air gap: n_gap = 1.00, R = 1.0 m, lambda = 500 nm, grid 512x512 at 12.5 um
+  R+T-1 max error 1.6e-15; I_max = 0.14793 (all partial waves: 0.14793, two-beam 4r^2: 0.16000)
+  ring   expected r (um)  measured r (um)   error (um)
+  D 1        707.107        706.965      -0.141
+  B 1        500.000        499.919      -0.081
+  D 5       1581.139       1581.082      -0.057
+  B 5       1500.000       1499.973      -0.027
+  D10       2236.068       2235.915      -0.153
+  B10       2179.449       2179.445      -0.005
+  D14       2645.751       2645.564      -0.187
+  B14       2598.076       2597.969      -0.107
+  worst radius error over all measured rings: 0.187 um
+
+water-filled gap: n_gap = 1.33, R = 1.0 m, lambda = 500 nm, grid 512x512 at 12.5 um
+  R+T-1 max error 1.2e-15; I_max = 0.01433 (all partial waves: 0.01433, two-beam 4r^2: 0.01443)
+  ring   expected r (um)  measured r (um)   error (um)
+  D 1        613.139        613.065      -0.074
+  B 1        433.555        433.340      -0.215
+  D 5       1371.021       1370.900      -0.121
+  B 5       1300.665       1300.652      -0.013
+  D10       1938.917       1938.999      +0.083
+  B10       1889.822       1889.906      +0.083
+  D16       2452.557       2452.755      +0.198
+  B16       2413.932       2414.077      +0.145
+  worst radius error over all measured rings: 0.227 um
+newton       10 checks, 0 failed

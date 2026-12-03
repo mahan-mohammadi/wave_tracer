@@ -1,0 +1,21 @@
+Michelson: lambda = 500 nm, w0 = 0.3 mm, arm = 500 mm, grid 256x256 at 40 um
+1. Gaussian beam: max |U_sim - U_analytic| = 3.04e-08 (peak amplitude 1)
+2. tilted arm: tilt q = 1257 rad/m, shear 50.0 um, max |U_sim - U_identity| = 4.11e-08
+3. tilted: P_det/P_in = 0.015579, P_src/P_in = 0.984421, sum = 1.000000000000000
+4. Delta/lambda   P_det/P_in   analytic (1-cos)/2
+    0.000         0.000000      0.000000
+    0.250         0.500000      0.500000
+    0.500         1.000000      1.000000
+    0.750         0.500000      0.500000
+    1.000         0.000000      0.000000
+    1.250         0.500000      0.500000
+    1.500         1.000000      1.000000
+    1.750         0.500000      0.500000
+   max |difference| over 16 path differences = 3.87e-07
+5. coherence length 1/sigma_k = 7.96 um
+   Delta (um)   V simulated   V = exp(-sk^2 D^2 / 2)
+       0.00     1.00000        1.00000
+       4.00     0.88132        0.88132
+       8.00     0.60331        0.60331
+      16.00     0.13248        0.13248
+michelson    44 checks, 0 failed

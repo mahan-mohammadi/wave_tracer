@@ -1,0 +1,2 @@
+xform: orthonormality 1.6e-15, det-1 1.1e-15, angle-add 1.4e-15, M*Minv 5.6e-16, roundtrip 5.3e-15, normals 1.5e-15
+xform        5019 checks, 0 failed

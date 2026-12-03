@@ -56,6 +56,14 @@ wr_material wr_material_absorber(const char *name)
     return m;
 }
 
+wr_material wr_material_splitter(const char *name, double reflectance)
+{
+    wr_material m = base(name);
+    m.surface = WR_SURF_SPLITTER;
+    m.reflectance = reflectance;
+    return m;
+}
+
 wr_cplx wr_material_index(const wr_material *m, double lambda0, int *in_range)
 {
     int ok = lambda0 > 0.0 && lambda0 >= m->lambda_min && lambda0 <= m->lambda_max;
@@ -95,6 +103,8 @@ int wr_material_validate(const wr_material *m, char *err, size_t errlen)
     if (m->name[0] == '\0') return bad(err, errlen, "empty name", "?");
     if (!(m->kappa >= 0.0) || !isfinite(m->kappa)) return bad(err, errlen, "extinction must be finite and >= 0", m->name);
     if (!(m->lambda_min >= 0.0) || !(m->lambda_max > m->lambda_min)) return bad(err, errlen, "invalid wavelength range", m->name);
+    if (m->surface == WR_SURF_SPLITTER && !(m->reflectance > 0.0 && m->reflectance < 1.0))
+        return bad(err, errlen, "splitter reflectance must be in (0, 1)", m->name);
     if (m->surface != WR_SURF_DIELECTRIC) return 1;
     switch (m->model) {
     case WR_IOR_CONSTANT:

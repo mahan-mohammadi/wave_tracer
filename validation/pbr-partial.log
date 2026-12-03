@@ -1,0 +1,11 @@
+colour: ybar(555 nm) = 0.9980, D65 white -> linear sRGB (1.0000, 1.0000, 1.0000)
+furnace: diffuse 0.5 0.5 0.5                radiance 0.50000 (expected in [0.500, 1])
+furnace: glass 1.5                          radiance 1.00000 (expected in [0.995, 1])
+furnace: metal 1 1 1 rough 0.3              radiance 0.99104 (expected in [0.900, 1])
+furnace: plastic 0.8 0.8 0.8 rough 0.3      radiance 0.80778 (expected in [0.800, 1])
+lamp: diffuse plane under a sphere light: 0.059996 vs rho Le R^2/h^2 = 0.060000 (rel. 6.7e-05)
+lamp: same point with a blocker on the axis: 0.000e+00 (must be 0)
+wave cache: 200 samples over +-10 mm, pattern (G channel, normalised) vs Fresnel quadrature: max difference 2.73e-04
+camera independence: radiance of one screen point from two cameras: (1.436988e-05, 1.436988e-05) vs rho E / pi = 1.436988e-05
+mirror: screen point seen in the mirror: 1.436988e-05 vs direct 1.436988e-05
+screen material: albedo 0.8 -> 0.4: incident E 5.643039e-05 -> 5.643039e-05, radiance ratio 0.500000

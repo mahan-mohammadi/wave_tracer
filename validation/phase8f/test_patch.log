@@ -1,0 +1,6 @@
+patch: box mesh 17272 patches, area ratio 1.000000000000000
+patch: disk h = 0.0001 m: 319 patches, quadrature error 5.00e-03 (first)
+patch: disk h = 5e-05 m: 1266 patches, quadrature error 1.25e-03
+patch: disk h = 2.5e-05 m: 5046 patches, quadrature error 3.13e-04
+patch: disk h = 1.25e-05 m: 20145 patches, quadrature error 7.81e-05
+patch        26822 checks, 0 failed

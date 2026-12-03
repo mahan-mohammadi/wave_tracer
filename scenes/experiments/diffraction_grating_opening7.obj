@@ -1,0 +1,7 @@
+o diffraction_grating_opening7
+v 0.000116 -5e-05 0
+v 0.000124 -5e-05 0
+v 0.000124 5e-05 0
+v 0.000116 5e-05 0
+f 1 2 3
+f 1 3 4

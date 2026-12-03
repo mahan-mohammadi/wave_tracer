@@ -1,0 +1,7 @@
+o triple_slit_opening2
+v -1e-05 -5e-05 0
+v 1e-05 -5e-05 0
+v 1e-05 5e-05 0
+v -1e-05 5e-05 0
+f 1 2 3
+f 1 3 4
